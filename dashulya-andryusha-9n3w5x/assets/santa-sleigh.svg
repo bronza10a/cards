@@ -1,0 +1,354 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 220" width="700" height="220" role="img" aria-label="Дед Мороз на санях с тройкой летящих оленей" overflow="visible">
+  <style>
+    .leg-front-far {
+      transform-box: fill-box;
+      transform-origin: 10% 10%;
+      animation: gallopFront 0.85s ease-in-out infinite alternate;
+    }
+    .leg-front-near {
+      transform-box: fill-box;
+      transform-origin: 12% 8%;
+      animation: gallopFront 0.85s ease-in-out infinite alternate;
+    }
+    .leg-back-far {
+      transform-box: fill-box;
+      transform-origin: 90% 10%;
+      animation: gallopBack 0.85s ease-in-out infinite alternate;
+    }
+    .leg-back-near {
+      transform-box: fill-box;
+      transform-origin: 88% 8%;
+      animation: gallopBack 0.85s ease-in-out infinite alternate;
+    }
+    .reindeer-2 .leg-front-far,
+    .reindeer-2 .leg-front-near,
+    .reindeer-2 .leg-back-far,
+    .reindeer-2 .leg-back-near {
+      animation-delay: -0.28s;
+    }
+    .reindeer-3 .leg-front-far,
+    .reindeer-3 .leg-front-near,
+    .reindeer-3 .leg-back-far,
+    .reindeer-3 .leg-back-near {
+      animation-delay: -0.56s;
+    }
+    .reindeer-1 {
+      animation: deerBob 1.7s ease-in-out infinite;
+    }
+    .reindeer-2 {
+      animation: deerBob 1.7s ease-in-out -0.45s infinite;
+    }
+    .reindeer-3 {
+      animation: deerBob 1.7s ease-in-out -0.9s infinite;
+    }
+    .lantern-halo {
+      animation: lanternGlow 1.9s ease-in-out infinite alternate;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .scarf-tail {
+      transform-box: fill-box;
+      transform-origin: right center;
+      animation: scarfWave 0.9s ease-in-out infinite alternate;
+    }
+    .sack-ribbon {
+      transform-box: fill-box;
+      transform-origin: center top;
+      animation: scarfWave 1.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes gallopFront {
+      from { transform: rotate(-18deg); }
+      to { transform: rotate(22deg); }
+    }
+    @keyframes gallopBack {
+      from { transform: rotate(20deg); }
+      to { transform: rotate(-20deg); }
+    }
+    @keyframes deerBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes lanternGlow {
+      from { opacity: 0.7; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1.12); }
+    }
+    @keyframes scarfWave {
+      from { transform: rotate(-6deg); }
+      to { transform: rotate(8deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .leg-front-far, .leg-front-near, .leg-back-far, .leg-back-near,
+      .reindeer-1, .reindeer-2, .reindeer-3,
+      .lantern-halo, .scarf-tail, .sack-ribbon {
+        animation: none !important;
+      }
+    }
+  </style>
+
+  <defs>
+    <!-- Золото для полозьев, орнаментов и вожжей -->
+    <linearGradient id="goldMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff4c4"/>
+      <stop offset="42%" stop-color="#f2c962"/>
+      <stop offset="78%" stop-color="#c9912c"/>
+      <stop offset="100%" stop-color="#9e6d1c"/>
+    </linearGradient>
+
+    <!-- Корпус саней -->
+    <linearGradient id="sleighRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#dc2a3e"/>
+      <stop offset="52%" stop-color="#a51527"/>
+      <stop offset="100%" stop-color="#610a15"/>
+    </linearGradient>
+    <linearGradient id="sleighInner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6d0e1a"/>
+      <stop offset="100%" stop-color="#3c060d"/>
+    </linearGradient>
+
+    <!-- Шуба Деда Мороза -->
+    <linearGradient id="santaCoat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f03d50"/>
+      <stop offset="55%" stop-color="#c2192e"/>
+      <stop offset="100%" stop-color="#7c0c1b"/>
+    </linearGradient>
+    <linearGradient id="furWhite" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#d8e3f2"/>
+    </linearGradient>
+    <linearGradient id="faceTone" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe2ca"/>
+      <stop offset="100%" stop-color="#e8b490"/>
+    </linearGradient>
+
+    <!-- Мешок подарков -->
+    <linearGradient id="sackBrown" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c48a4f"/>
+      <stop offset="55%" stop-color="#96612f"/>
+      <stop offset="100%" stop-color="#633a17"/>
+    </linearGradient>
+
+    <!-- Фонарь -->
+    <radialGradient id="lanternHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff9d6" stop-opacity="0.95"/>
+      <stop offset="30%" stop-color="#ffd56b" stop-opacity="0.58"/>
+      <stop offset="65%" stop-color="#ffb238" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#ffb238" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Олени: тёплая объёмная шерсть -->
+    <linearGradient id="deerCoatMain" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c2834b"/>
+      <stop offset="48%" stop-color="#8c542b"/>
+      <stop offset="100%" stop-color="#5a3216"/>
+    </linearGradient>
+    <linearGradient id="deerCoatFar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9b6537"/>
+      <stop offset="55%" stop-color="#6f411f"/>
+      <stop offset="100%" stop-color="#45240e"/>
+    </linearGradient>
+    <linearGradient id="deerBelly" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ebd1b2"/>
+      <stop offset="100%" stop-color="#c49a70"/>
+    </linearGradient>
+    <linearGradient id="antlerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2e2c8"/>
+      <stop offset="100%" stop-color="#9c7a52"/>
+    </linearGradient>
+
+    <!-- Шаблон одного оленя в динамичном галопе (смотрит вправо) -->
+    <g id="reindeer-unit">
+      <!-- Задняя дальняя нога с копытом в одной группе -->
+      <g class="leg-back-far">
+        <path d="M24 58 L10 74 L0 86 L4 89 L16 77 L31 62 Z" fill="url(#deerCoatFar)"/>
+        <path d="M0 86 L4 89 L7 86 L3 83 Z" fill="#23150e"/>
+      </g>
+      <!-- Передняя дальняя нога с копытом в одной группе -->
+      <g class="leg-front-far">
+        <path d="M74 52 L92 64 L106 72 L109 68 L95 57 L79 47 Z" fill="url(#deerCoatFar)"/>
+        <path d="M106 72 L109 68 L112 71 L109 74 Z" fill="#23150e"/>
+      </g>
+
+      <!-- Хвостик -->
+      <path d="M13 48 C6 45 2 41 4 38 C8 38 14 42 18 46 Z" fill="#f3e5d2"/>
+
+      <!-- Тело оленя -->
+      <path d="M15 51
+               C16 40 28 36 44 38
+               C58 40 69 36 78 28
+               L88 18
+               C93 13 101 12 108 16
+               L116 20
+               C119 22 119 26 115 27
+               L103 28
+               C97 30 92 34 89 41
+               C84 52 75 59 60 61
+               C43 63 26 63 18 57 Z"
+            fill="url(#deerCoatMain)"/>
+
+      <!-- Светлое брюшко и грудь -->
+      <path d="M24 56 C37 61 58 60 72 55 C81 51 87 43 90 36 C85 45 77 52 65 55 C50 58 34 58 24 56 Z"
+            fill="url(#deerBelly)" opacity="0.72"/>
+
+      <!-- Ухо -->
+      <path d="M90 18 C85 11 81 9 79 11 C80 15 84 19 88 21 Z" fill="#6f411f"/>
+
+      <!-- Ветвистые рога -->
+      <path d="M95 16
+               C92 8 86 2 78 -3
+               M88 6 C90 1 93 -3 97 -6
+               M84 2 C79 1 75 2 72 4
+               M99 16
+               C101 7 104 -1 112 -7
+               M103 6 C108 3 114 2 119 3
+               M106 0 C105 -5 103 -9 100 -12"
+            fill="none" stroke="url(#antlerGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- Глаз и носик -->
+      <circle cx="101" cy="21" r="1.6" fill="#1a120d"/>
+      <circle cx="116" cy="22.5" r="2.1" fill="#2d1610"/>
+
+      <!-- Праздничная красная сбруя с золотыми бубенцами -->
+      <path d="M88 30 C83 37 78 44 74 52" fill="none" stroke="#c81b31" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M77 35 C72 43 68 50 64 58" fill="none" stroke="url(#goldMetal)" stroke-width="2.1"/>
+      <path d="M100 24 C101 28 103 31 107 31" fill="none" stroke="#c81b31" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="85" cy="36" r="2.8" fill="url(#goldMetal)"/>
+      <circle cx="79" cy="45" r="2.6" fill="url(#goldMetal)"/>
+      <circle cx="74" cy="53" r="2.5" fill="url(#goldMetal)"/>
+
+      <!-- Задняя ближняя нога с копытом в одной группе -->
+      <g class="leg-back-near">
+        <path d="M29 56 L16 74 L4 89 L9 93 L22 79 L36 60 Z" fill="url(#deerCoatMain)"/>
+        <path d="M4 89 L9 93 L12 90 L8 86 Z" fill="#2d1d14"/>
+      </g>
+
+      <!-- Передняя ближняя нога с копытом в одной группе -->
+      <g class="leg-front-near">
+        <path d="M70 50 L84 66 L96 80 L101 76 L90 61 L78 47 Z" fill="url(#deerCoatMain)"/>
+        <path d="M96 80 L101 76 L104 79 L99 83 Z" fill="#2d1d14"/>
+      </g>
+
+      <!-- Блик на спине -->
+      <path d="M27 42 C42 40 58 41 72 34" fill="none" stroke="#f2c48d" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
+    </g>
+  </defs>
+
+  <!-- ==================== ЗОЛОТЫЕ ВОЖЖИ И УПРЯЖЬ ==================== -->
+  <g fill="none" stroke="url(#goldMetal)" stroke-linecap="round">
+    <!-- Верхняя линия вожжей из рук Деда Мороза (184,112) к сбруям всех 3 оленей -->
+    <path d="M184 112 C245 120 302 118 360 106 C420 96 474 92 500 94 C538 96 580 90 618 82" stroke-width="2" opacity="0.92"/>
+    <!-- Нижняя линия вожжей -->
+    <path d="M184 114 C248 128 310 128 366 114 C422 108 468 104 494 102 C540 100 584 96 614 90" stroke-width="1.5" opacity="0.72"/>
+    <!-- Оглобля / постромки от носа саней к заднему оленю -->
+    <path d="M214 148 C270 144 318 132 362 118" stroke-width="2.2" opacity="0.85"/>
+  </g>
+
+  <!-- ==================== ТРОЙКА ЛЕТЯЩИХ ОЛЕНЕЙ ==================== -->
+  <!-- Внешний <g> держит позицию (translate/scale), внутренний анимируется через CSS transform -->
+  <!-- Задний олень -->
+  <g transform="translate(284, 72) scale(0.95)">
+    <g class="reindeer-1">
+      <use href="#reindeer-unit"/>
+    </g>
+  </g>
+  <!-- Средний олень -->
+  <g transform="translate(410, 58) scale(0.99)">
+    <g class="reindeer-2">
+      <use href="#reindeer-unit"/>
+    </g>
+  </g>
+  <!-- Вожак с красным носом -->
+  <g transform="translate(534, 48) scale(1.04)">
+    <g class="reindeer-3">
+      <use href="#reindeer-unit"/>
+      <circle cx="116" cy="22.5" r="3" fill="#ff3b4e"/>
+      <circle cx="116" cy="22.5" r="6" fill="#ff3b4e" opacity="0.32"/>
+    </g>
+  </g>
+
+  <!-- ==================== САНИ ДЕДА МОРОЗА ==================== -->
+  <g id="sleigh-group" transform="translate(10, 26)">
+    <!-- Ореол света фонаря на носу саней -->
+    <circle class="lantern-halo" cx="212" cy="96" r="38" fill="url(#lanternHalo)"/>
+
+    <!-- Задний мешок с подарками -->
+    <path d="M40 82 C36 62 46 46 66 44 C82 42 96 52 100 72 L104 98 L40 100 Z" fill="url(#sackBrown)"/>
+    <path d="M58 46 C54 34 62 28 70 34 C76 28 84 34 78 46 Z" fill="#a8703b"/>
+    <path d="M58 45 C65 48 73 48 78 45" fill="none" stroke="url(#goldMetal)" stroke-width="3" stroke-linecap="round"/>
+    <!-- Торчащие коробочки подарков -->
+    <rect x="64" y="34" width="18" height="16" rx="2" transform="rotate(-18 73 42)" fill="#1f6f59" stroke="#f7d98b" stroke-width="1"/>
+    <rect x="78" y="42" width="18" height="16" rx="2" transform="rotate(14 87 50)" fill="#e03a4e" stroke="#f7d98b" stroke-width="1"/>
+    <path class="sack-ribbon" d="M62 48 C56 54 52 58 47 62" stroke="#f0c766" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+    <!-- Внутренняя спинка саней -->
+    <path d="M22 68 C20 56 26 48 35 48 C42 48 44 58 45 72 L110 92 L176 92 L176 116 L46 116 Z" fill="url(#sleighInner)"/>
+
+    <!-- ========== ДЕД МОРОЗ ========== -->
+    <g id="ded-moroz">
+      <!-- Развевающийся шарф/кушак -->
+      <path class="scarf-tail" d="M126 78 C110 74 96 78 86 86 C94 89 104 86 114 84 C120 84 125 84 128 82 Z" fill="#f7d98b" opacity="0.92"/>
+      <!-- Туловище в алой шубе -->
+      <path d="M108 104 C106 82 114 60 132 56 C148 53 158 66 160 88 L162 106 Z" fill="url(#santaCoat)"/>
+      <!-- Белая меховая опушка по краю шубы -->
+      <path d="M142 60 C147 72 149 88 148 104" fill="none" stroke="url(#furWhite)" stroke-width="6.5" stroke-linecap="round"/>
+      <!-- Золотой пояс -->
+      <path d="M109 88 C126 90 144 88 159 84" fill="none" stroke="url(#goldMetal)" stroke-width="5.2" stroke-linecap="round"/>
+      <!-- Рука с вожжами -->
+      <path d="M140 68 C154 74 166 80 174 86" fill="none" stroke="#c81b31" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="174" cy="86" r="5" fill="#fff4d8"/>
+      <circle cx="177" cy="86" r="5.5" fill="#8f1122"/>
+      <!-- Голова -->
+      <circle cx="136" cy="46" r="11" fill="url(#faceTone)"/>
+      <!-- Глаз и румянец -->
+      <circle cx="141" cy="44" r="1.4" fill="#231815"/>
+      <circle cx="143" cy="48" r="2.2" fill="#e87b7b" opacity="0.48"/>
+      <!-- Пушистая борода и усы -->
+      <path d="M132 48 C134 58 140 72 150 76 C158 72 160 60 153 50 C148 48 140 46 132 48 Z" fill="url(#furWhite)"/>
+      <path d="M139 48 C144 46 149 48 152 50" fill="none" stroke="#e3edf9" stroke-width="2" stroke-linecap="round"/>
+      <!-- Шапка с меховой опушкой -->
+      <path d="M124 41 C124 27 136 22 146 28 C149 32 149 38 147 41 Z" fill="url(#santaCoat)"/>
+      <path d="M125 32 C116 32 110 38 106 44" fill="none" stroke="#b8172b" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="105" cy="45" r="5.5" fill="url(#furWhite)"/>
+      <path d="M121 41 C130 37 141 37 149 41" fill="none" stroke="url(#furWhite)" stroke-width="7.5" stroke-linecap="round"/>
+      <!-- Посох за плечом -->
+      <line x1="112" y1="98" x2="100" y2="20" stroke="url(#goldMetal)" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M100 20 L96 14 L102 15 L100 20 Z" fill="#fff6d6"/>
+    </g>
+
+    <!-- Резной бордово-красный корпус саней -->
+    <path d="M26 70
+             C24 62 28 54 36 56
+             C40 57 42 64 46 72
+             C56 92 84 96 118 96
+             C144 96 164 88 180 78
+             C188 73 196 72 200 78
+             C205 86 200 98 192 108
+             C180 124 156 138 124 140
+             L64 140
+             C38 140 24 126 22 102
+             C20 88 26 76 26 70 Z"
+          fill="url(#sleighRed)" stroke="url(#goldMetal)" stroke-width="3.2" stroke-linejoin="round"/>
+
+    <!-- Золотой декоративный завиток на борту саней -->
+    <path d="M46 110 C64 126 98 128 126 122 C148 118 166 108 178 96" fill="none" stroke="url(#goldMetal)" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M56 118 C62 110 74 112 72 121" fill="none" stroke="url(#goldMetal)" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="104" cy="116" r="3" fill="url(#goldMetal)"/>
+    <circle cx="136" cy="112" r="2.6" fill="url(#goldMetal)"/>
+    <circle cx="158" cy="103" r="2.2" fill="url(#goldMetal)"/>
+
+    <!-- Стойки между корпусом и полозьями -->
+    <path d="M62 138 L58 158 M112 139 L114 158 M158 128 L164 158" fill="none" stroke="url(#goldMetal)" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Изогнутые золотые полозья -->
+    <path d="M18 158 L178 158 C198 158 212 146 212 132 C212 122 204 116 196 120 C190 123 190 130 195 133"
+          fill="none" stroke="url(#goldMetal)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 158 C12 158 8 154 10 150" fill="none" stroke="url(#goldMetal)" stroke-width="4.5" stroke-linecap="round"/>
+
+    <!-- Фонарь на носу саней -->
+    <path d="M196 86 L212 86 L212 90" fill="none" stroke="url(#goldMetal)" stroke-width="2.6" stroke-linecap="round"/>
+    <rect x="206" y="90" width="12" height="14" rx="2" fill="#fff3b0" stroke="url(#goldMetal)" stroke-width="2"/>
+    <path d="M204 90 L212 84 L220 90 Z" fill="url(#goldMetal)"/>
+    <circle cx="212" cy="97" r="3" fill="#ffffff"/>
+  </g>
+</svg>
