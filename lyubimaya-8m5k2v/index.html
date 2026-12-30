@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071026">
+  <title>С Новым годом!</title>
+
+  <!-- Кириллические шрифты для заголовков и текста -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Marck+Script&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Общий фон: ночной сапфир, звёзды, падающий снег и вспышка искр -->
+  <div class="sky-backdrop" aria-hidden="true"></div>
+  <canvas id="sky-canvas" class="sky-canvas" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <!-- ==================== ЭКРАН 1: ОБЛОЖКА ==================== -->
+    <section id="cover-screen" class="screen cover-screen is-active" aria-label="Новогодняя обложка">
+      <!-- Верх: кристаллическая снежинка с жемчужно-розовым сиянием -->
+      <div class="snowflake-wrap" aria-hidden="true">
+        <svg class="snowflake-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="iceBeam" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="48%" stop-color="#fde6ea"/>
+              <stop offset="100%" stop-color="#e8a8b6"/>
+            </linearGradient>
+            <linearGradient id="icePlate" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff7f5" stop-opacity="0.68"/>
+              <stop offset="50%" stop-color="#f7d2d9" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#e09aae" stop-opacity="0.48"/>
+            </linearGradient>
+            <filter id="iceGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="2.8" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+            <!-- Один кристаллический луч дендрита -->
+            <g id="dendrite-arm">
+              <polygon points="0,-102 2.4,-92 2.8,-22 0,-18 -2.8,-22 -2.4,-92" fill="url(#iceBeam)" opacity="0.96"/>
+              <line x1="0" y1="-102" x2="0" y2="-18" stroke="#fff9f7" stroke-width="1.2" stroke-linecap="round"/>
+
+              <g transform="translate(0, -34)">
+                <line x1="0" y1="0" x2="26" y2="-15" stroke="url(#iceBeam)" stroke-width="2.1" stroke-linecap="round"/>
+                <line x1="0" y1="0" x2="-26" y2="-15" stroke="url(#iceBeam)" stroke-width="2.1" stroke-linecap="round"/>
+                <line x1="12" y1="-6.9" x2="12" y2="-16.5" stroke="#fff0ed" stroke-width="1.25" stroke-linecap="round"/>
+                <line x1="12" y1="-6.9" x2="20" y2="-2.3" stroke="#fff0ed" stroke-width="1.25" stroke-linecap="round"/>
+                <line x1="-12" y1="-6.9" x2="-12" y2="-16.5" stroke="#fff0ed" stroke-width="1.25" stroke-linecap="round"/>
+                <line x1="-12" y1="-6.9" x2="-20" y2="-2.3" stroke="#fff0ed" stroke-width="1.25" stroke-linecap="round"/>
+                <line x1="20" y1="-11.5" x2="20" y2="-18.5" stroke="#f7d5dc" stroke-width="1.05" stroke-linecap="round"/>
+                <line x1="-20" y1="-11.5" x2="-20" y2="-18.5" stroke="#f7d5dc" stroke-width="1.05" stroke-linecap="round"/>
+                <polygon points="26,-15 29.8,-17.2 27.6,-12.2 23.8,-10" fill="#fdebed" opacity="0.88"/>
+                <polygon points="-26,-15 -29.8,-17.2 -27.6,-12.2 -23.8,-10" fill="#fdebed" opacity="0.88"/>
+              </g>
+
+              <g transform="translate(0, -58)">
+                <line x1="0" y1="0" x2="34.6" y2="-20" stroke="url(#iceBeam)" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="0" y1="0" x2="-34.6" y2="-20" stroke="url(#iceBeam)" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="13" y1="-7.5" x2="13" y2="-19.5" stroke="#fff5f2" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="13" y1="-7.5" x2="23.5" y2="-1.5" stroke="#fff5f2" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="-13" y1="-7.5" x2="-13" y2="-19.5" stroke="#fff5f2" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="-13" y1="-7.5" x2="-23.5" y2="-1.5" stroke="#fff5f2" stroke-width="1.3" stroke-linecap="round"/>
+                <line x1="23.4" y1="-13.5" x2="23.4" y2="-23" stroke="#f9dde2" stroke-width="1.15" stroke-linecap="round"/>
+                <line x1="23.4" y1="-13.5" x2="31.8" y2="-8.6" stroke="#f9dde2" stroke-width="1.15" stroke-linecap="round"/>
+                <line x1="-23.4" y1="-13.5" x2="-23.4" y2="-23" stroke="#f9dde2" stroke-width="1.15" stroke-linecap="round"/>
+                <line x1="-23.4" y1="-13.5" x2="-31.8" y2="-8.6" stroke="#f9dde2" stroke-width="1.15" stroke-linecap="round"/>
+                <polygon points="34.6,-20 39,-22.5 36.2,-17 31.8,-14.5" fill="#fff3f0" opacity="0.92"/>
+                <polygon points="-34.6,-20 -39,-22.5 -36.2,-17 -31.8,-14.5" fill="#fff3f0" opacity="0.92"/>
+              </g>
+
+              <polygon points="0,-64 5.5,-58 0,-52 -5.5,-58" fill="url(#icePlate)" stroke="#fff0ec" stroke-width="0.9"/>
+
+              <g transform="translate(0, -79)">
+                <line x1="0" y1="0" x2="21.6" y2="-12.5" stroke="url(#iceBeam)" stroke-width="1.75" stroke-linecap="round"/>
+                <line x1="0" y1="0" x2="-21.6" y2="-12.5" stroke="url(#iceBeam)" stroke-width="1.75" stroke-linecap="round"/>
+                <line x1="11.2" y1="-6.5" x2="11.2" y2="-14.5" stroke="#fff0ed" stroke-width="1.05" stroke-linecap="round"/>
+                <line x1="11.2" y1="-6.5" x2="18.2" y2="-2.5" stroke="#fff0ed" stroke-width="1.05" stroke-linecap="round"/>
+                <line x1="-11.2" y1="-6.5" x2="-11.2" y2="-14.5" stroke="#fff0ed" stroke-width="1.05" stroke-linecap="round"/>
+                <line x1="-11.2" y1="-6.5" x2="-18.2" y2="-2.5" stroke="#fff0ed" stroke-width="1.05" stroke-linecap="round"/>
+              </g>
+
+              <g transform="translate(0, -93)">
+                <line x1="0" y1="0" x2="9.5" y2="-5.5" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round"/>
+                <line x1="0" y1="0" x2="-9.5" y2="-5.5" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round"/>
+              </g>
+
+              <polygon points="0,-108 3.6,-100 0,-94 -3.6,-100" fill="#ffffff" stroke="#f5c2c7" stroke-width="0.6"/>
+            </g>
+          </defs>
+
+          <g filter="url(#iceGlow)" transform="translate(120 120)">
+            <use href="#dendrite-arm"/>
+            <use href="#dendrite-arm" transform="rotate(60)"/>
+            <use href="#dendrite-arm" transform="rotate(120)"/>
+            <use href="#dendrite-arm" transform="rotate(180)"/>
+            <use href="#dendrite-arm" transform="rotate(240)"/>
+            <use href="#dendrite-arm" transform="rotate(300)"/>
+
+            <polygon points="0,-24 20.8,-12 20.8,12 0,24 -20.8,12 -20.8,-12" fill="url(#icePlate)" stroke="url(#iceBeam)" stroke-width="1.6"/>
+            <polygon points="0,-15 13,-7.5 13,7.5 0,15 -13,7.5 -13,-7.5" fill="none" stroke="#fff9f7" stroke-width="1.1" opacity="0.9"/>
+            <polygon points="0,-7.5 6.5,-3.75 6.5,3.75 0,7.5 -6.5,3.75 -6.5,-3.75" fill="#fff4f0" opacity="0.62"/>
+            <g stroke="#fff6f2" stroke-width="0.9" opacity="0.72">
+              <line x1="0" y1="0" x2="0" y2="-24"/>
+              <line x1="0" y1="0" x2="20.8" y2="-12"/>
+              <line x1="0" y1="0" x2="20.8" y2="12"/>
+              <line x1="0" y1="0" x2="0" y2="24"/>
+              <line x1="0" y1="0" x2="-20.8" y2="12"/>
+              <line x1="0" y1="0" x2="-20.8" y2="-12"/>
+            </g>
+            <circle cx="0" cy="0" r="2.8" fill="#ffffff"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Центр: праздничный заголовок -->
+      <header class="cover-header">
+        <p class="cover-kicker">С Новым годом,</p>
+        <h1 id="recipient-name" class="cover-name">Любимая</h1>
+      </header>
+
+      <!-- Лента во всю ширину экрана с объёмным бантом в оттенках розового золота -->
+      <div id="bow-zone" class="bow-zone">
+        <div class="bow-track">
+          <div class="ribbon-band ribbon-band--left" aria-hidden="true"></div>
+          <div class="ribbon-band ribbon-band--right" aria-hidden="true"></div>
+
+          <button id="open-bow-btn" class="bow-button" type="button" aria-label="Нажмите на узелок, чтобы открыть поздравление">
+            <span class="bow-glow" aria-hidden="true"></span>
+            <svg class="bow-svg" viewBox="0 0 220 156" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="ribbonMain" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e69aa8"/>
+                  <stop offset="48%" stop-color="#c26a7c"/>
+                  <stop offset="100%" stop-color="#853a4c"/>
+                </linearGradient>
+                <linearGradient id="ribbonDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#b45c6f"/>
+                  <stop offset="100%" stop-color="#692939"/>
+                </linearGradient>
+                <linearGradient id="ribbonHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fff0ec" stop-opacity="0.54"/>
+                  <stop offset="100%" stop-color="#fff0ec" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="roseGoldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fff0ec"/>
+                  <stop offset="50%" stop-color="#f5c2c7"/>
+                  <stop offset="100%" stop-color="#c98892"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Нижние хвосты ленты -->
+              <path d="M98 76 C84 102 68 124 44 146 L68 140 L74 152 C92 128 104 102 110 80 Z" fill="url(#ribbonDark)" stroke="url(#roseGoldTrim)" stroke-width="1.5"/>
+              <path d="M122 76 C136 102 152 124 176 146 L152 140 L146 152 C128 128 116 102 110 80 Z" fill="url(#ribbonDark)" stroke="url(#roseGoldTrim)" stroke-width="1.5"/>
+
+              <!-- Левая петля банта -->
+              <path d="M104 68 C78 24 22 14 14 54 C6 88 46 104 104 76 Z" fill="url(#ribbonMain)" stroke="url(#roseGoldTrim)" stroke-width="1.9"/>
+              <path d="M96 68 C74 36 32 28 28 56 C24 78 52 88 94 72 Z" fill="url(#ribbonHighlight)"/>
+              <path d="M96 71 C70 60 44 58 26 68" stroke="#5d2231" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.58"/>
+
+              <!-- Правая петля банта -->
+              <path d="M116 68 C142 24 198 14 206 54 C214 88 174 104 116 76 Z" fill="url(#ribbonMain)" stroke="url(#roseGoldTrim)" stroke-width="1.9"/>
+              <path d="M124 68 C146 36 188 28 192 56 C196 78 168 88 126 72 Z" fill="url(#ribbonHighlight)"/>
+              <path d="M124 71 C150 60 176 58 194 68" stroke="#5d2231" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.58"/>
+
+              <!-- Выраженный объёмный узелок посередине -->
+              <rect x="88" y="48" width="44" height="40" rx="15" fill="url(#ribbonMain)" stroke="url(#roseGoldTrim)" stroke-width="2.2"/>
+              <path d="M92 68 Q110 74 128 68" stroke="#5d2231" stroke-width="1.8" fill="none" opacity="0.45"/>
+              <ellipse cx="110" cy="59" rx="14" ry="5.5" fill="#fff0ec" opacity="0.38"/>
+            </svg>
+          </button>
+        </div>
+        <span class="bow-hint">Нажмите на узелок</span>
+      </div>
+
+      <!-- Низ: нежная гирлянда-дуга с тёплыми огоньками и парящими сердечками -->
+      <div class="romantic-garland" aria-hidden="true">
+        <div class="floating-hearts">
+          <svg class="float-heart float-heart--1" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 20.6l-1.45-1.32C5.4 14.6 2 11.52 2 7.75 2 4.66 4.42 2.25 7.5 2.25c1.74 0 3.41.81 4.5 2.09 1.09-1.28 2.76-2.09 4.5-2.09 3.08 0 5.5 2.41 5.5 5.5 0 3.77-3.4 6.85-8.55 11.54L12 20.6z"/>
+          </svg>
+          <svg class="float-heart float-heart--2" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 20.6l-1.45-1.32C5.4 14.6 2 11.52 2 7.75 2 4.66 4.42 2.25 7.5 2.25c1.74 0 3.41.81 4.5 2.09 1.09-1.28 2.76-2.09 4.5-2.09 3.08 0 5.5 2.41 5.5 5.5 0 3.77-3.4 6.85-8.55 11.54L12 20.6z"/>
+          </svg>
+          <svg class="float-heart float-heart--3" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.1 6.3L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4L3.5 10.5l6.4-2.2L12 2z"/>
+          </svg>
+          <svg class="float-heart float-heart--4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 20.6l-1.45-1.32C5.4 14.6 2 11.52 2 7.75 2 4.66 4.42 2.25 7.5 2.25c1.74 0 3.41.81 4.5 2.09 1.09-1.28 2.76-2.09 4.5-2.09 3.08 0 5.5 2.41 5.5 5.5 0 3.77-3.4 6.85-8.55 11.54L12 20.6z"/>
+          </svg>
+          <svg class="float-heart float-heart--5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.1 6.3L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4L3.5 10.5l6.4-2.2L12 2z"/>
+          </svg>
+        </div>
+
+        <svg class="garland-svg" viewBox="0 0 420 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bulbWarm" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fffaf5" stop-opacity="1"/>
+              <stop offset="32%" stop-color="#f7dfc8" stop-opacity="0.88"/>
+              <stop offset="68%" stop-color="#e8a8b6" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#e8a8b6" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="bulbRose" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff6f4" stop-opacity="1"/>
+              <stop offset="34%" stop-color="#f5c2c7" stop-opacity="0.86"/>
+              <stop offset="70%" stop-color="#d47d90" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#d47d90" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="wireGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#e096a4" stop-opacity="0.1"/>
+              <stop offset="20%" stop-color="#f5c2c7" stop-opacity="0.65"/>
+              <stop offset="50%" stop-color="#fff0ec" stop-opacity="0.82"/>
+              <stop offset="80%" stop-color="#f5c2c7" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#e096a4" stop-opacity="0.1"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Две изящные дуги нитей гирлянды -->
+          <path d="M-8 34 Q105 98 210 66 Q315 34 428 74" stroke="url(#wireGrad)" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M-8 56 Q125 18 228 84 Q326 116 428 46" stroke="url(#wireGrad)" stroke-width="1.15" stroke-opacity="0.7" stroke-linecap="round"/>
+
+          <!-- Огоньки верхней дуги -->
+          <g class="bulb bulb--1">
+            <circle cx="38" cy="57" r="18" fill="url(#bulbWarm)"/>
+            <circle cx="38" cy="57" r="4.2" fill="#fff9f2"/>
+          </g>
+          <g class="bulb bulb--2">
+            <circle cx="96" cy="74" r="22" fill="url(#bulbRose)"/>
+            <circle cx="96" cy="74" r="4.6" fill="#fff5f2"/>
+          </g>
+          <g class="bulb bulb--3">
+            <circle cx="154" cy="76" r="19" fill="url(#bulbWarm)"/>
+            <circle cx="154" cy="76" r="4.2" fill="#fff9f2"/>
+          </g>
+          <g class="bulb bulb--4">
+            <circle cx="212" cy="66" r="26" fill="url(#bulbRose)"/>
+            <circle cx="212" cy="66" r="5.2" fill="#fff7f5"/>
+          </g>
+          <g class="bulb bulb--5">
+            <circle cx="272" cy="54" r="19" fill="url(#bulbWarm)"/>
+            <circle cx="272" cy="54" r="4.2" fill="#fff9f2"/>
+          </g>
+          <g class="bulb bulb--6">
+            <circle cx="330" cy="52" r="22" fill="url(#bulbRose)"/>
+            <circle cx="330" cy="52" r="4.6" fill="#fff5f2"/>
+          </g>
+          <g class="bulb bulb--7">
+            <circle cx="384" cy="62" r="17" fill="url(#bulbWarm)"/>
+            <circle cx="384" cy="62" r="4" fill="#fff9f2"/>
+          </g>
+
+          <!-- Малые огоньки второй дуги -->
+          <g class="bulb bulb--3">
+            <circle cx="68" cy="41" r="13" fill="url(#bulbRose)"/>
+            <circle cx="68" cy="41" r="3" fill="#fff4f2"/>
+          </g>
+          <g class="bulb bulb--5">
+            <circle cx="132" cy="44" r="12" fill="url(#bulbWarm)"/>
+            <circle cx="132" cy="44" r="2.8" fill="#fff9f2"/>
+          </g>
+          <g class="bulb bulb--1">
+            <circle cx="244" cy="88" r="14" fill="url(#bulbWarm)"/>
+            <circle cx="244" cy="88" r="3.2" fill="#fff9f2"/>
+          </g>
+          <g class="bulb bulb--4">
+            <circle cx="304" cy="92" r="15" fill="url(#bulbRose)"/>
+            <circle cx="304" cy="92" r="3.2" fill="#fff4f2"/>
+          </g>
+          <g class="bulb bulb--2">
+            <circle cx="364" cy="79" r="13" fill="url(#bulbWarm)"/>
+            <circle cx="364" cy="79" r="2.9" fill="#fff9f2"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== ЭКРАН 2: ПОЗДРАВЛЕНИЕ ==================== -->
+    <section id="card-screen" class="screen card-screen" aria-label="Поздравительная открытка" aria-hidden="true">
+      <div class="card-content">
+        <!-- Верх: интерактивная стопка фото-карточек -->
+        <div class="photo-section">
+          <div
+            id="photo-stack"
+            class="photo-stack"
+            role="region"
+            aria-label="Наши фотографии"
+            tabindex="0"
+          ></div>
+          <p id="photo-stack-hint" class="photo-stack-hint" aria-live="polite"></p>
+        </div>
+
+        <!-- Центр: стеклянная карточка с пожеланиями -->
+        <article class="wishes-card">
+          <div class="wishes-ornament" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="#f5c2c7">
+              <path d="M12 20.6l-1.45-1.32C5.4 14.6 2 11.52 2 7.75 2 4.66 4.42 2.25 7.5 2.25c1.74 0 3.41.81 4.5 2.09 1.09-1.28 2.76-2.09 4.5-2.09 3.08 0 5.5 2.41 5.5 5.5 0 3.77-3.4 6.85-8.55 11.54L12 20.6z"/>
+            </svg>
+            <span></span>
+          </div>
+
+          <h2 id="wishes-title" class="wishes-title">Моей самой дорогой</h2>
+          <div id="wishes-body" class="wishes-body"></div>
+          <p id="wishes-signature" class="wishes-signature"></p>
+        </article>
+      </div>
+
+      <!-- Низ: цикличный полёт Деда Мороза в оттенках розового золота -->
+      <div class="santa-stage" aria-hidden="true">
+        <canvas id="santa-trail-canvas" class="santa-trail-canvas"></canvas>
+        <div id="santa-flyer" class="santa-flyer">
+          <img
+            id="santa-img"
+            class="santa-img"
+            src="./assets/santa-sleigh.svg"
+            alt=""
+            decoding="async"
+          >
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./config.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
